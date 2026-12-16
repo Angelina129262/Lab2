@@ -1,5 +1,5 @@
 Выбрать номера выпускающих кафедр, в названии которых встречается слово 
-«математика». 
+«математика».
 SELECT depatment_id,
        department_name
 FROM kafes
@@ -8,7 +8,7 @@ WHERE id_graduating = TRUE
 
 
 Выбрать всех преподавателей, работающих на 15 кафедре, у которых отсутствует 
-контактный телефон. 
+контактный телефон.
 SELECT teacher_id,
        surname,
        first_name,
@@ -23,7 +23,6 @@ WHERE department_id = 15
 работающих на данных кафедрах. 
 DROP TABLE IF EXISTS lab2_variant_13;
 
-CREATE TABLE lab2_variant_13 AS
 SELECT d.depatment_id AS department_id,
        d.faculty_id,
        d.department_name,
@@ -32,6 +31,7 @@ SELECT d.depatment_id AS department_id,
        t.surname,
        t.first_name,
        t.patronymic
+INTO lab2_variant_13
 FROM kafes AS d
 LEFT JOIN teachers AS t
        ON t.department_id = d.depatment_id
@@ -68,7 +68,7 @@ WHERE t.patronymic IS NOT NULL
 
 
 В созданной таблице все кафедры с четными номерами назвать «прикладная 
-математика и информатика». 
+математика и информатика».
 UPDATE lab2_variant_13
 SET department_name = 'Прикладная математика и информатика'
 WHERE department_id % 2 = 0
@@ -76,7 +76,7 @@ RETURNING department_id, department_name;
 
 
 Удалить из созданной таблицы все кафедры, название которых содержит больше 
-четырех слов. 
+четырех слов.
 DELETE FROM lab2_variant_13
 WHERE cardinality(
           regexp_split_to_array(
@@ -90,8 +90,6 @@ RETURNING department_id, department_name;
 Посчитать сколько преподавателей работает на выпускающих кафедрах каждого 
 факультета. 
 SELECT d.faculty_id,
-       'Факультет № ' || d.faculty_id AS faculty_name,
-       STRING_AGG(DISTINCT d.department_name, ', ') AS departments,
        COUNT(t.teacher_id) AS teacher_count
 FROM kafes AS d
 LEFT JOIN teachers AS t
